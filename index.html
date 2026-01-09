@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>RDIP Public Data | NCATS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <style>
+      :root {
+        --text: #111;
+        --muted: #5f6368;
+        --border: #e6e6e6;
+        --bg: #ffffff;
+        --card: #ffffff;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        --radius: 14px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        color: var(--text);
+        background: #fafafa;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 16px 60px;
+      }
+
+      /* Header */
+      .topbar {
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+      .brand img {
+        height: 34px;
+        width: auto;
+        display: block;
+      }
+      .brand-title {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+        min-width: 0;
+      }
+      .brand-title .title {
+        font-size: 16px;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .brand-title .subtitle {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .pill {
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        background: #fff;
+        padding: 8px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      /* Hero */
+      .hero {
+        margin-top: 20px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 18px 18px 16px;
+      }
+      .hero h1 {
+        margin: 0 0 6px;
+        font-size: 22px;
+      }
+      .hero p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      /* Grid of cards */
+      .grid {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      @media (min-width: 820px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card h3 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .meta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .tag {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 4px 8px;
+        background: #fff;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 4px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid #111;
+        background: #111;
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .btn:hover {
+        opacity: 0.9;
+      }
+
+      .link {
+        font-size: 13px;
+        color: #1a73e8;
+        text-decoration: none;
+        word-break: break-all;
+      }
+      .link:hover {
+        text-decoration: underline;
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      footer .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Top bar -->
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <!-- Recommended: put an approved logo image into your repo at assets/ncats-logo.png -->
+          <img
+            src="https://avatars.githubusercontent.com/u/1771365?s=280&v=4"
+            alt="NCATS logo"
+            style="
+              height: 40px;
+              width: auto;
+              display: block;
+              border-radius: 6px;
+            "
+          />
+
+          <div class="brand-title">
+            <div class="title">RDIP Public Data</div>
+            <div class="subtitle">NCATS • Downloadable research tables</div>
+          </div>
+        </div>
+
+        <div class="pill">Last updated: <strong>2026-01-09</strong></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Hero / description -->
+      <div class="hero">
+        <h1>RDIP Public Data Downloads</h1>
+        <p>
+          This page provides CSV exports for public research use. Each button
+          downloads a table directly from Google Cloud Storage.
+        </p>
+      </div>
+
+      <!-- Cards -->
+      <div class="grid">
+        <div class="card">
+          <h3>Disease table</h3>
+          <div class="meta">
+            <span class="tag">Format: CSV</span>
+            <span class="tag">Type: Table</span>
+          </div>
+          <div class="actions">
+            <a
+              class="btn"
+              href="https://storage.googleapis.com/rdipdata-public/GARD_Record.csv"
+              download
+            >
+              Download
+            </a>
+            <a
+              class="link"
+              href="https://storage.googleapis.com/rdipdata-public/GARD_Record.csv"
+              target="_blank"
+              rel="noopener"
+            >
+              View link
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Disease-Gene table</h3>
+          <div class="meta">
+            <span class="tag">Format: CSV</span>
+            <span class="tag">Type: Table</span>
+          </div>
+          <div class="actions">
+            <a
+              class="btn"
+              href="https://storage.googleapis.com/rdipdata-public/GARD%20Disease-to-Gene%20Associations.csv"
+              download
+            >
+              Download
+            </a>
+            <a
+              class="link"
+              href="https://storage.googleapis.com/rdipdata-public/GARD%20Disease-to-Gene%20Associations.csv"
+              target="_blank"
+              rel="noopener"
+            >
+              View link
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Disease–Phenotype table</h3>
+          <div class="meta">
+            <span class="tag">Format: CSV</span>
+            <span class="tag">Type: Table</span>
+          </div>
+          <div class="actions">
+            <a
+              class="btn"
+              href="https://storage.googleapis.com/rdipdata-public/GARD_Disease_To_Phenotype.csv"
+              download
+            >
+              Download
+            </a>
+            <a
+              class="link"
+              href="https://storage.googleapis.com/rdipdata-public/GARD_Disease_To_Phenotype.csv"
+              target="_blank"
+              rel="noopener"
+            >
+              View link
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="row">
+          <span>
+            <strong>Data source:</strong>
+            This data supports the
+            <a
+              href="https://rarediseases.info.nih.gov"
+              target="_blank"
+              rel="noopener"
+            >
+              GARD Disease Website
+            </a>
+            (Genetic and Rare Diseases Information Center, NCATS).
+          </span>
+        </div>
+
+        <!-- <div class="row">
+          <span>
+            <strong>Suggested citation:</strong>
+            GARD Disease Website (NCATS). Accessed via RDIP Public Data.
+          </span>
+        </div> -->
+
+        <div class="row">
+          <span>
+            <strong>Contact:</strong>
+            <a href="mailto:binghan.xue@nih.gov">binghan.xue@nih.gov</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
